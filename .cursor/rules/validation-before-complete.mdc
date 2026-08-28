@@ -1,0 +1,15 @@
+---
+description: Required checks before declaring frontend work complete
+alwaysApply: true
+---
+
+# Validation before complete
+
+Do not report a coding task complete until relevant checks have been run.
+
+- Unit/component: `npm test` (Vitest). Do not treat Playwright specs as Vitest files (`vite.config.js` excludes `e2e/`).
+- If UI behavior changed: `npm run test:e2e` when practical, and verify the flow in the browser.
+- If build/config changed: `npm run build`.
+- If lint-related: `npm run lint`.
+
+If a check cannot be run, say so explicitly. Never claim tests passed without running them.
